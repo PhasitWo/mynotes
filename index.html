@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HashMark</title>
+<title>MyNotes</title>
 
 <!-- Highlight.js for code syntax highlighting -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css"
@@ -1095,10 +1095,233 @@
   .share-url-row button.copied {
     background: #2da44e;
   }
+
+  /* Documents Modal */
+  .documents-modal {
+    max-width: 450px;
+    width: 90%;
+  }
+
+  .document-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+    max-height: 300px;
+    overflow-y: auto;
+    text-align: left;
+  }
+
+  .document-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border: 1px solid #d0d7de;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    background: #f6f8fa;
+    cursor: grab;
+  }
+
+  .document-item:active {
+    cursor: grabbing;
+  }
+
+  html[data-theme="dark"] .document-item {
+    background: #161b22;
+    border-color: #30363d;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme]) .document-item {
+      background: #161b22;
+      border-color: #30363d;
+    }
+  }
+
+  .document-item.dragging {
+    opacity: 0.5;
+  }
+
+  .document-name {
+    flex: 1;
+    margin: 0 12px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .document-name:hover {
+    text-decoration: underline;
+    color: #0969da;
+  }
+
+  html[data-theme="dark"] .document-name:hover {
+    color: #58a6ff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme]) .document-name:hover {
+      color: #58a6ff;
+    }
+  }
+
+  .document-actions {
+    display: flex;
+    gap: 4px;
+  }
+
+  .document-actions button {
+    padding: 4px 8px;
+    font-size: 12px;
+    border: 1px solid #d0d7de;
+    background: #fff;
+    border-radius: 4px;
+    color: #24292f;
+  }
+
+  html[data-theme="dark"] .document-actions button {
+    background: #21262d;
+    border-color: #30363d;
+    color: #c9d1d9;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme]) .document-actions button {
+      background: #21262d;
+      border-color: #30363d;
+      color: #c9d1d9;
+    }
+  }
+
+  .document-actions button:hover {
+    background: #f3f4f6;
+  }
+
+  html[data-theme="dark"] .document-actions button:hover {
+    background: #30363d;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme]) .document-actions button:hover {
+      background: #30363d;
+    }
+  }
+
+  .drag-handle {
+    color: #8b949e;
+    cursor: grab;
+  }
+
+  #current-doc-name {
+    width: 120px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0 4px;
+    color: #57606a;
+    display: inline-block;
+    vertical-align: middle;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  #current-doc-name:hover {
+    color: #0969da;
+    text-decoration: underline;
+  }
+
+  html[data-theme="dark"] #current-doc-name {
+    color: #8b949e;
+  }
+
+  html[data-theme="dark"] #current-doc-name:hover {
+    color: #58a6ff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme]) #current-doc-name {
+      color: #8b949e;
+    }
+    html:not([data-theme]) #current-doc-name:hover {
+      color: #58a6ff;
+    }
+  }
+
+  /* Loading Overlay */
+  #loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #fff;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    transition: opacity 0.3s;
+  }
+  
+  .spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #0969da;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 16px;
+  }
+  
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  
+  #loading-overlay .loading-text {
+    font-size: 14px;
+    color: #57606a;
+    font-weight: 500;
+  }
+  
+  html[data-theme="dark"] #loading-overlay {
+    background: #0d1117;
+  }
+  
+  html[data-theme="dark"] #loading-overlay .spinner {
+    border-color: #30363d;
+    border-top-color: #58a6ff;
+  }
+  
+  html[data-theme="dark"] #loading-overlay .loading-text {
+    color: #8b949e;
+  }
+  
+  @media (prefers-color-scheme: dark) {
+    html:not([data-theme]) #loading-overlay {
+      background: #0d1117;
+    }
+    html:not([data-theme]) #loading-overlay .spinner {
+      border-color: #30363d;
+      border-top-color: #58a6ff;
+    }
+    html:not([data-theme]) #loading-overlay .loading-text {
+      color: #8b949e;
+    }
+  }
 </style>
+
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div class="loading-text">Loading document...</div>
+</div>
 
 <div class="toolbar">
   <div class="toolbar-group">
+    <button id="btn-documents" title="Documents">📁</button>
+    <span id="current-doc-name">Untitled</span>
     <button id="btn-edit" class="active" title="Edit mode">Edit</button>
     <button id="btn-split" title="Split view">Split</button>
     <button id="btn-preview" title="Preview mode">Preview</button>
@@ -1114,7 +1337,7 @@
     <button id="btn-linenums" title="Toggle line numbers">123</button>
   </div>
   <div class="toolbar-group actions">
-    <button id="btn-new" title="New document (opens in new tab)">📄 New</button>
+    <button id="btn-new" title="New document">📄 New</button>
     <button id="btn-download" title="Download .md">💾</button>
     <button id="btn-copy-html" title="Copy as HTML">📋</button>
     <button id="btn-print" title="Print/PDF">🖨️</button>
@@ -1365,6 +1588,18 @@
   </div>
 </div>
 
+<!-- Documents Modal -->
+<div class="modal-overlay" id="documents-modal">
+  <div class="modal documents-modal">
+    <h3>Documents</h3>
+    <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+      <button id="btn-save-doc" style="flex: 1;">Save As</button>
+    </div>
+    <ul id="document-list" class="document-list"></ul>
+    <button id="close-documents" style="width: 100%; background: #6e7681;">Close</button>
+  </div>
+</div>
+
 <!-- Libraries -->
 <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
@@ -1389,6 +1624,11 @@
   const btnPrint = document.getElementById('btn-print')
   const btnQr = document.getElementById('btn-qr')
   const btnFullscreen = document.getElementById('btn-fullscreen')
+  const btnDocuments = document.getElementById('btn-documents')
+  const documentsModal = document.getElementById('documents-modal')
+  const closeDocuments = document.getElementById('close-documents')
+  const documentList = document.getElementById('document-list')
+  const btnSaveDoc = document.getElementById('btn-save-doc')
   const qrModal = document.getElementById('qr-modal')
   const qrCanvas = document.getElementById('qr-canvas')
   const closeQr = document.getElementById('close-qr')
@@ -1907,21 +2147,273 @@ mindmap
     })
   })
 
-  // New Document button - opens in new tab
+  // Documents Modal Logic
+  function getDocuments() {
+    try {
+      const docs = localStorage.getItem('documents')
+      if (docs) {
+        const parsed = JSON.parse(docs);
+        let migrated = false;
+        parsed.forEach(d => {
+          if (!d.id) {
+            d.id = Math.random().toString(36).substr(2, 9);
+            migrated = true;
+          }
+        });
+        if (migrated) saveDocuments(parsed);
+        return parsed;
+      }
+      return []
+    } catch (e) {
+      return []
+    }
+  }
+
+  function saveDocuments(docs) {
+    localStorage.setItem('documents', JSON.stringify(docs))
+  }
+
+  let draggedItemIndex = null;
+
+  function renderDocumentList() {
+    const docs = getDocuments();
+    documentList.innerHTML = '';
+
+    if (docs.length === 0) {
+      documentList.innerHTML = '<li style="text-align:center; color:#8b949e;">No documents saved yet.</li>';
+      return;
+    }
+
+    docs.forEach((doc, index) => {
+      const li = document.createElement('li');
+      li.className = 'document-item';
+      li.draggable = true;
+      li.dataset.index = index;
+
+      const dragHandle = document.createElement('span');
+      dragHandle.className = 'drag-handle';
+      dragHandle.textContent = '☰';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'document-name';
+      nameSpan.textContent = doc.name;
+      nameSpan.onclick = async () => {
+        try {
+          localStorage.setItem('hash', doc.hash)
+          localStorage.setItem('currentDocumentId', doc.id)
+        } catch (e) {}
+        location.hash = doc.hash;
+        documentsModal.classList.remove('active');
+        if (typeof updateCurrentDocNameDisplay === 'function') updateCurrentDocNameDisplay();
+      };
+
+      const actionsDiv = document.createElement('div');
+      actionsDiv.className = 'document-actions';
+
+      const renameBtn = document.createElement('button');
+      renameBtn.textContent = 'Rename';
+      renameBtn.onclick = () => {
+        const newName = prompt('Enter new name:', doc.name);
+        if (newName && newName.trim()) {
+          docs[index].name = newName.trim();
+          saveDocuments(docs);
+          renderDocumentList();
+          if (typeof updateCurrentDocNameDisplay === 'function') updateCurrentDocNameDisplay();
+        }
+      };
+
+      const deleteBtn = document.createElement('button');
+      deleteBtn.textContent = 'Delete';
+      deleteBtn.onclick = () => {
+        if (confirm('Delete document "' + doc.name + '"?')) {
+          if (localStorage.getItem('currentDocumentId') === doc.id) {
+            localStorage.removeItem('currentDocumentId');
+          }
+          docs.splice(index, 1);
+          saveDocuments(docs);
+          renderDocumentList();
+          if (typeof updateCurrentDocNameDisplay === 'function') updateCurrentDocNameDisplay();
+        }
+      };
+
+      actionsDiv.appendChild(renameBtn);
+      actionsDiv.appendChild(deleteBtn);
+
+      li.appendChild(dragHandle);
+      li.appendChild(nameSpan);
+      li.appendChild(actionsDiv);
+
+      // Drag events
+      li.addEventListener('dragstart', (e) => {
+        draggedItemIndex = index;
+        e.dataTransfer.effectAllowed = 'move';
+        setTimeout(() => li.classList.add('dragging'), 0);
+      });
+
+      li.addEventListener('dragend', () => {
+        li.classList.remove('dragging');
+        draggedItemIndex = null;
+        document.querySelectorAll('.document-item').forEach(el => {
+          el.style.borderTop = '';
+          el.style.borderBottom = '';
+        });
+      });
+
+      li.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+        const bounding = li.getBoundingClientRect();
+        const offset = bounding.y + (bounding.height / 2);
+        if (e.clientY - offset > 0) {
+          li.style.borderBottom = '2px solid #0969da';
+          li.style.borderTop = '';
+        } else {
+          li.style.borderTop = '2px solid #0969da';
+          li.style.borderBottom = '';
+        }
+      });
+
+      li.addEventListener('dragleave', (e) => {
+        li.style.borderTop = '';
+        li.style.borderBottom = '';
+      });
+
+      li.addEventListener('drop', (e) => {
+        e.preventDefault();
+        li.style.borderTop = '';
+        li.style.borderBottom = '';
+        if (draggedItemIndex === null || draggedItemIndex === index) return;
+
+        const docsList = getDocuments();
+        const draggedDoc = docsList.splice(draggedItemIndex, 1)[0];
+
+        const bounding = li.getBoundingClientRect();
+        const offset = bounding.y + (bounding.height / 2);
+
+        let dropIndex = index;
+        if (e.clientY - offset > 0) {
+          dropIndex = draggedItemIndex < index ? index : index + 1;
+        } else {
+          dropIndex = draggedItemIndex < index ? index - 1 : index;
+        }
+
+        docsList.splice(dropIndex, 0, draggedDoc);
+        saveDocuments(docsList);
+        renderDocumentList();
+      });
+
+      documentList.appendChild(li);
+    });
+  }
+
+  btnSaveDoc.addEventListener('click', async () => {
+    const hash = await get();
+    const docs = getDocuments();
+    const defaultName = document.title || 'Untitled Document';
+    const name = prompt('Document name:', defaultName);
+    if (name && name.trim()) {
+      const newDoc = { id: Math.random().toString(36).substr(2, 9), name: name.trim(), hash };
+      docs.push(newDoc);
+      saveDocuments(docs);
+      localStorage.setItem('currentDocumentId', newDoc.id);
+      renderDocumentList();
+      if (typeof updateCurrentDocNameDisplay === 'function') updateCurrentDocNameDisplay();
+    }
+  });
+
+  btnDocuments.addEventListener('click', () => {
+    renderDocumentList();
+    documentsModal.classList.add('active');
+  });
+
+  closeDocuments.addEventListener('click', () => {
+    documentsModal.classList.remove('active');
+  });
+
+  documentsModal.addEventListener('click', (e) => {
+    if (e.target === documentsModal) {
+      documentsModal.classList.remove('active');
+    }
+  });
+
+  function updateCurrentDocNameDisplay() {
+    const nameEl = document.getElementById('current-doc-name');
+    if (!nameEl) return;
+    const currentDocId = localStorage.getItem('currentDocumentId');
+    if (currentDocId) {
+      const docs = getDocuments();
+      const doc = docs.find(d => d.id === currentDocId);
+      if (doc) {
+        nameEl.textContent = doc.name;
+        nameEl.title = doc.name + ' (Click to rename)';
+        return;
+      }
+    }
+    nameEl.textContent = 'Untitled';
+    nameEl.title = 'Untitled (Click to rename)';
+  }
+
+  const currentDocNameEl = document.getElementById('current-doc-name');
+  if (currentDocNameEl) {
+    currentDocNameEl.addEventListener('click', async () => {
+      const currentDocId = localStorage.getItem('currentDocumentId');
+      const docs = getDocuments();
+      let currentName = 'Untitled';
+      let docIndex = -1;
+
+      if (currentDocId) {
+        docIndex = docs.findIndex(d => d.id === currentDocId);
+        if (docIndex !== -1) {
+          currentName = docs[docIndex].name;
+        }
+      }
+      
+      if (!currentDocId || docIndex === -1) {
+        const titleMatch = editor.value.match(/^\n*#\s*(.+)/);
+        if (titleMatch) {
+          currentName = titleMatch[1];
+        }
+      }
+
+      const newName = prompt('Enter document name:', currentName);
+      if (newName !== null && newName.trim()) {
+        const finalName = newName.trim();
+        if (currentDocId && docIndex !== -1) {
+          docs[docIndex].name = finalName;
+          saveDocuments(docs);
+        } else {
+          const hash = await get();
+          const newDoc = { id: Math.random().toString(36).substr(2, 9), name: finalName, hash };
+          docs.push(newDoc);
+          saveDocuments(docs);
+          localStorage.setItem('currentDocumentId', newDoc.id);
+        }
+        renderDocumentList();
+        updateCurrentDocNameDisplay();
+      }
+    });
+  }
+
+  // New Document button
   const btnNew = document.getElementById('btn-new')
 
-  btnNew.addEventListener('click', () => {
+  btnNew.addEventListener('click', async () => {
     const confirmed = confirm(
       '📄 Create New Document\n\n' +
-      'This will open a fresh, blank document in a new tab.\n' +
-      'Your current document will remain open here.\n\n' +
+      'This will clear the current editor and start a fresh document.\n' +
       'Continue?'
     )
 
     if (confirmed) {
-      // Get base URL without hash, add ?new=true to skip localStorage
-      const baseUrl = window.location.origin + window.location.pathname
-      window.open(baseUrl + '?new=true', '_blank')
+      await save();
+      localStorage.removeItem('currentDocumentId');
+      localStorage.removeItem('hash');
+      editor.value = '';
+      lastContent = '';
+      history.replaceState({}, '', window.location.pathname);
+      renderMarkdown();
+      updateLineNumbers();
+      updateCurrentDocNameDisplay();
     }
   })
 
@@ -2108,6 +2600,12 @@ mindmap
   })
 
   async function load() {
+    const loadingOverlay = document.getElementById('loading-overlay')
+    if (loadingOverlay) {
+      loadingOverlay.style.display = 'flex'
+      loadingOverlay.style.opacity = '1'
+    }
+
     // Check for mode query parameter
     const urlParams = new URLSearchParams(window.location.search)
     const mode = urlParams.get('mode')
@@ -2120,11 +2618,26 @@ mindmap
     try {
       if (isNew) {
         // New document - start fresh, ignore localStorage
+        localStorage.removeItem('currentDocumentId');
         editor.value = ''
         editor.focus()
       } else if (hash !== '' && isCompressedContent) {
+        const docs = getDocuments();
+        const matchingDoc = docs.find(d => d.hash === '#' + hash);
+        if (matchingDoc) {
+          localStorage.setItem('currentDocumentId', matchingDoc.id);
+        } else {
+          localStorage.removeItem('currentDocumentId');
+        }
         await set(location.hash)
       } else {
+        const currentDocId = localStorage.getItem('currentDocumentId');
+        if (currentDocId) {
+          const docs = getDocuments();
+          if (!docs.find(d => d.id === currentDocId)) {
+            localStorage.removeItem('currentDocumentId');
+          }
+        }
         await set(localStorage.getItem('hash') ?? '')
         if (editor.value && !hash) history.replaceState({}, '', await get())
         editor.focus()
@@ -2135,6 +2648,7 @@ mindmap
     lastContent = editor.value
     renderMarkdown()
     updateLineNumbers()
+    if (typeof updateCurrentDocNameDisplay === 'function') updateCurrentDocNameDisplay()
 
     // Apply mode from URL
     if (mode === 'preview') {
@@ -2147,12 +2661,35 @@ mindmap
     } else if (mode === 'edit') {
       setView('edit')
     }
+
+    if (loadingOverlay) {
+      loadingOverlay.style.opacity = '0'
+      setTimeout(() => {
+        loadingOverlay.style.display = 'none'
+      }, 300)
+    }
   }
 
   async function save() {
     const hash = await get()
     if (location.hash !== hash) history.replaceState({}, '', hash)
-    try { localStorage.setItem('hash', hash) } catch (e) { }
+    try {
+      localStorage.setItem('hash', hash)
+      const currentDocId = localStorage.getItem('currentDocumentId');
+      if (currentDocId) {
+        const docs = getDocuments();
+        const docIndex = docs.findIndex(d => d.id === currentDocId);
+        if (docIndex !== -1) {
+          docs[docIndex].hash = hash;
+          saveDocuments(docs);
+          if (documentsModal.classList.contains('active')) {
+            renderDocumentList();
+          }
+        } else {
+          localStorage.removeItem('currentDocumentId');
+        }
+      }
+    } catch (e) { }
   }
 
   async function set(hash) {
@@ -2166,7 +2703,7 @@ mindmap
 
   function updateTitle() {
     const match = editor.value.match(/^\n*#\s*(.+)/)
-    document.title = match?.[1] ?? 'HashMark'
+    document.title = match?.[1] ?? 'MyNotes'
   }
 
   async function compress(string) {
